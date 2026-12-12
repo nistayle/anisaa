@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hi, this is Anisa speaking..</title>
+  <!-- Google Fonts: JetBrains Mono untuk tampilan monospace rapi seperti di gambar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      /* Langit biru dengan gradasi halus */
+      background: linear-gradient(180deg, #75c2f6 0%, #98d4fa 35%, #bce4fc 70%, #d4eeff 100%);
+      min-height: 100vh;
+      min-height: 100dvh; /* Responsif penuh di browser HP */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* =========================================
+       LAYER 1: BACKGROUND & TUMBUHAN (1 LAYER)
+       ========================================= */
+    .scenery-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none; /* Agar tidak menghalangi klik pada tombol */
+    }
+
+    .scenery-layer svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =========================================
+       LAYER 2: KONTEN UTAMA (AVATAR, TEKS, BUTTON)
+       ========================================= */
+    .content-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 390px;
+      padding: 46px 24px 0 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Bingkai Foto Profil dengan Gradient Ring */
+    .avatar-ring {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      padding: 7px;
+      background: linear-gradient(135deg, #b54b4b 0%, #dca588 45%, #f5f5c6 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #f4f4f6;
+      display: block;
+    }
+
+    /* Teks Heading */
+    .subtitle {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #461d4e;
+      letter-spacing: -0.2px;
+      margin-bottom: 22px;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+      width: 28ch;
+      max-width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 2px solid currentColor;
+      animation: typing 2.8s steps(28, end), caret-blink 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 28ch; }
+    }
+
+    @keyframes caret-blink {
+      50% { border-color: transparent; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .subtitle {
+        width: auto;
+        overflow: visible;
+        white-space: normal;
+        border-right: 0;
+        animation: none;
+      }
+    }
+
+    /* Daftar Tombol */
+    .links-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .btn-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 50px;
+      padding: 0 22px;
+      border-radius: 15px;
+      text-decoration: none;
+      color: #111111;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    /* Ikon di sisi kiri tombol */
+    .btn-icon {
+      position: absolute;
+      left: 24px;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: #000000;
+    }
+
+    /* Warna & Efek Bercahaya (Glow) Masing-masing Tombol */
+    .btn-linkedin {
+      background: linear-gradient(90deg, #ce8678 0%, #e7ba9e 48%, #f8f5c4 100%);
+      box-shadow: 0 4px 18px rgba(222, 148, 126, 0.55), 0 0 12px rgba(248, 245, 196, 0.45);
+    }
+
+    .btn-portfolio {
+      background: linear-gradient(90deg, #cbb368 0%, #e5d896 48%, #f7f7c8 100%);
+      box-shadow: 0 4px 18px rgba(215, 194, 114, 0.55), 0 0 12px rgba(247, 247, 200, 0.45);
+    }
+
+    .btn-github {
+      background: linear-gradient(90deg, #b8c878 0%, #d8e29a 48%, #f0f3c5 100%);
+      box-shadow: 0 4px 18px rgba(190, 204, 112, 0.5), 0 0 12px rgba(240, 243, 197, 0.45);
+    }
+
+    .btn-contact {
+      background: linear-gradient(90deg, #c1cb6e 0%, #dce69c 48%, #f4f7cb 100%);
+      box-shadow: 0 4px 18px rgba(198, 212, 118, 0.55), 0 0 12px rgba(244, 247, 203, 0.45);
+    }
+
+    /* Animasi Hover & Sentuhan di HP */
+    .btn-link:hover {
+      transform: translateY(-3px) scale(1.015);
+      filter: brightness(1.04);
+    }
+
+    .btn-linkedin:hover {
+      box-shadow: 0 6px 26px rgba(222, 148, 126, 0.85), 0 0 20px rgba(248, 245, 196, 0.75);
+    }
+
+    .btn-portfolio:hover {
+      box-shadow: 0 6px 26px rgba(215, 194, 114, 0.85), 0 0 20px rgba(247, 247, 200, 0.75);
+    }
+
+    .btn-github:hover {
+      box-shadow: 0 6px 26px rgba(190, 204, 112, 0.8), 0 0 20px rgba(240, 243, 197, 0.75);
+    }
+
+    .btn-contact:hover {
+      box-shadow: 0 6px 26px rgba(198, 212, 118, 0.85), 0 0 20px rgba(244, 247, 203, 0.75);
+    }
+
+    .btn-link:active {
+      transform: scale(0.98);
+    }
+
+    /* Penyesuaian untuk layar HP yang lebih pendek (misal iPhone SE) */
+    @media (max-height: 700px) {
+      .content-container {
+        padding-top: 28px;
+      }
+      .avatar-ring {
+        width: 112px;
+        height: 112px;
+        margin-bottom: 14px;
+      }
+      .subtitle {
+        margin-bottom: 16px;
+        font-size: 13px;
+      }
+      .links-wrapper {
+        gap: 11px;
+      }
+      .btn-link {
+        height: 45px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       1 LAYER BACKGROUND (AWAN, BUKIT, TANAH & TUNAS TUMBUHAN)
+       Catatan: Jika sudah punya gambar gabungan 1 layer sendiri,
+       bisa ganti isi div ini dengan <img src="bg-gabungan.png" style="width:100%;height:100%;object-fit:cover;object-position:bottom;">
+       ========================================================= -->
+  <div class="scenery-layer">
+    <img src="background.png" style="width:100%; height:100%; object-fit:cover; object-position:bottom;">
+  </div>
+
+  <!-- =========================================================
+       KONTEN UTAMA (AVATAR, TEKS, DAN TOMBOL GRADIENT GLOW)
+       ========================================================= -->
+  <main class="content-container">
+    <!-- Foto Profil (Ganti src dengan file foto kamu, misal: src="foto-anisa.jpg") -->
+    <div class="avatar-ring">
+      <img src="anis.png" alt="Anisa Tri Hanan">
+    </div>
+
+    <!-- Sapaan -->
+    <h1 class="subtitle">Hi, this is Anisa speaking..</h1>
+
+    <!-- Tombol Tautan -->
+    <div class="links-wrapper">
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/anisatrihanan/" target="_blank" rel="noopener noreferrer" class="btn-link btn-linkedin">
+        <span class="btn-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+          </svg>
+        </span>
+        <span>LinkedIn</span>
+      </a>
+
+      <!-- Portfolio -->
+      <a href="https://anisa-sage.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-link btn-portfolio">
+        <span class="btn-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+          </svg>
+        </span>
+        <span>Portfolio</span>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/nistayle" target="_blank" rel="noopener noreferrer" class="btn-link btn-github">
+        <span class="btn-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.53 2.64 3.4 1.87.1-.73.39-1.23.7-1.51-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.03.75 2.08v3.17c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+          </svg>
+        </span>
+        <span>GitHub</span>
+      </a>
+
+      <!-- Contact Me -->
+      <a href="mailto:anisathanan@gmail.com" class="btn-link btn-contact">
+        <span class="btn-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 13.5c0 .55-.45 1-1 1H8c-.55 0-1-.45-1-1v-6c0-.55.45-1 1-1h8c.55 0 1 .45 1 1v6zm-5-2.7L7.8 9.8h8.4L12 12.8z"/>
+          </svg>
+        </span>
+        <span>Contact Me</span>
+      </a>
+    </div>
+  </main>
+
+</body>
+</html>
